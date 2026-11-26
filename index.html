@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شنابو | Shnabo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', sans-serif; background: #fffaf2; color: #141414; padding-bottom: 110px; }
+    header { background: linear-gradient(135deg, #ffb300, #ff8800, #f55b00); color: #fff; padding: 22px 16px 34px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; text-align: center; }
+    .logo-box { display: inline-block; background: #141414; color: #ffca28; padding: 6px 22px; border-radius: 999px; border: 2px solid #fff; font-size: 1.7rem; font-weight: 900; margin-bottom: 6px; }
+    .slogan { font-size: 1.2rem; font-weight: 800; }
+    .wheel-btn { margin-top: 10px; font-family: 'Cairo', sans-serif; background: #141414; color: #ffca28; border: 2px solid #fff; padding: 7px 16px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+    .wrap { max-width: 920px; margin: -16px auto 0; padding: 0 14px; }
+    .card-box { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 8px 22px rgba(0,0,0,0.08); margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .card-box { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 5px; }
+    select, input { width: 100%; font-family: 'Cairo', sans-serif; padding: 9px 12px; border: 1.5px solid #ddd; border-radius: 10px; font-size: 0.9rem; }
+    .type-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .type-btn { font-family: 'Cairo', sans-serif; padding: 9px; border-radius: 10px; border: 1.5px solid #e5d8c5; background: #fff8ee; font-weight: 800; cursor: pointer; }
+    .type-btn.active { background: #141414; color: #ffca28; border-color: #141414; }
+    .phone-note { grid-column: 1 / -1; background: #fff8ee; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; border: 1px dashed #f0c987; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; }
+    .cat-btn { font-family: 'Cairo', sans-serif; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #e5d8c5; background: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cat-btn.active { background: #141414; color: #ffca28; border-color: #141414; }
+    .title { font-size: 1.1rem; font-weight: 900; margin: 8px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .item { background: #fff; border: 1px solid #ece6de; border-radius: 16px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .cat-tag { font-size: 0.72rem; color: #d9480f; background: #fff4e6; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .item-name { font-weight: 800; font-size: 0.98rem; margin-top: 4px; }
+    .item-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eee; padding-top: 8px; }
+    .price { font-weight: 900; color: #e02424; }
+    .controls { display: flex; align-items: center; gap: 7px; }
+    .btn-q { width: 28px; height: 28px; border-radius: 8px; border: none; background: #ff7a00; color: #fff; font-weight: 900; cursor: pointer; }
+    .btn-q.minus { background: #eee; color: #111; }
+    .demo-footer { max-width: 920px; margin: 22px auto 12px; padding: 12px 14px; text-align: center; font-size: 0.82rem; font-weight: 700; color: #666; border-top: 1px dashed #e2d8c8; }
+    .bottom-bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 900px; background: #141414; color: #fff; border-radius: 18px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+    .bottom-bar strong { color: #ffca28; }
+    .go-btn { font-family: 'Cairo', sans-serif; background: #ff7a00; color: #fff; border: none; padding: 9px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .popup { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .popup.show { display: flex; }
+    .popup-box { background: #fff; border-radius: 20px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 18px; }
+    .popup-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .x-btn { border: none; background: #f2f2f2; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; }
+    .wa-send { width: 100%; font-family: 'Cairo', sans-serif; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    .wheel-area { position: relative; width: 240px; height: 240px; margin: 10px auto; }
+    .pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 20px solid #141414; z-index: 5; }
+    #wheel { width: 100%; height: 100%; border-radius: 50%; border: 5px solid #141414; transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.14, 0.98); }
+
+    /* Lock screen */
+    #lockScreen {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #141414, #261808);
+      color: #fff; z-index: 200;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lock-card {
+      background: #fff; color: #141414; width: 100%; max-width: 380px;
+      border-radius: 22px; padding: 22px; text-align: center;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+    }
+    .lock-err { color: #e02424; font-size: 0.85rem; font-weight: 800; margin-top: 8px; min-height: 20px; }
+  </style>
+</head>
+<body>
+
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="logo-box" style="font-size:1.4rem; margin-bottom:10px;">Shnabo</div>
+      <h3 style="font-weight:900; margin-bottom:4px;">دخول النسخة التجريبية</h3>
+      <p style="font-size:0.85rem; color:#555; margin-bottom:14px;">أدخل رمز الدخول الخاص بالعرض للمعاينة</p>
+      <input type="password" id="pinInput" placeholder="اكتب رمز الدخول" style="text-align:center; font-weight:800; margin-bottom:10px;" />
+      <button type="button" class="go-btn" style="width:100%; padding:11px;" onclick="unlockApp()">فتح النسخة التجريبية</button>
+      <div class="lock-err" id="pinErr"></div>
+      <div style="font-size:0.75rem; color:#777; margin-top:8px;">نسخة تجريبية مخصصة للعرض — عبد الله</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo-box">Shnabo</div>
+    <div class="slogan">شنابو... مايبيش كلام</div>
+    <button class="wheel-btn" type="button" onclick="openPopup('wheelPopup')">🎡 عجلة التخفيضات</button>
+  </header>
+
+  <div class="wrap">
+    <div class="card-box">
+      <div>
+        <label>اختر الفرع:</label>
+        <select id="branchSel" onchange="showBranchPhone()"></select>
+      </div>
+      <div>
+        <label>نوع الطلب:</label>
+        <div class="type-row">
+          <button type="button" class="type-btn active" id="tDel" onclick="setType('توصيل')">🛵 توصيل</button>
+          <button type="button" class="type-btn" id="tPick" onclick="setType('شراء فوري')">🏃 شراء فوري</button>
+        </div>
+      </div>
+      <div class="phone-note" id="phoneNote"></div>
+    </div>
+
+    <div id="prizeBar" style="display:none; background:#dcfce7; color:#166534; padding:8px 12px; border-radius:10px; font-weight:800; margin-bottom:10px;"></div>
+
+    <div class="cats" id="catsBox"></div>
+    <div class="title" id="secTitle">قائمة الطعام</div>
+    <div class="grid" id="gridBox"></div>
+  </div>
+
+  <footer class="demo-footer">
+    نسخة تجريبية للعرض — تصميم وتطوير: عبد الله • جميع حقوق النموذج محفوظة للعرض التجريبي
+  </footer>
+
+  <div class="bottom-bar">
+    <div>الأصناف: <strong id="cnt">0</strong> | الإجمالي: <strong id="tot">0</strong> د.ل</div>
+    <button class="go-btn" type="button" onclick="openCart()">إتمام الطلب</button>
+  </div>
+
+  <div class="popup" id="cartPopup">
+    <div class="popup-box">
+      <div class="popup-top"><h3>تفاصيل الطلب</h3><button class="x-btn" type="button" onclick="closePopup('cartPopup')">✕</button></div>
+      <div id="cartBody"></div>
+    </div>
+  </div>
+
+  <div class="popup" id="wheelPopup">
+    <div class="popup-box" style="text-align:center;">
+      <div class="popup-top"><h3>🎡 عجلة الحظ</h3><button class="x-btn" type="button" onclick="closePopup('wheelPopup')">✕</button></div>
+      <div class="wheel-area"><div class="pointer"></div><canvas id="wheel" width="240" height="240"></canvas></div>
+      <div id="prizeMsg" style="font-weight:800; color:#d9480f; margin:8px 0;"></div>
+      <button class="go-btn" style="width:100%;" id="spinBtn" type="button" onclick="spin()">لفّ العجلة</button>
+    </div>
+  </div>
+
+  <script>
+    // الرمز التجريبي الذي تتحكم به أنت فقط
+    const DEMO_PIN = "2026";
+
+    const BRANCHES = [
+      ["فرع الزاوية", "0920831010", "0920841010"], ["فرع جنزور", "0940159080", "0940169080"],
+      ["فرع زاوية الدهماني", "0921010132", "0913080417"], ["فرع السدرة", "0919670404", "0929670404"],
+      ["فرع حي الأندلس", "0921010140", "0912471010"], ["فرع المشتل", "0921010120", "0917708383"],
+      ["فرع الدبلوماسي مول", "0917758383", ""], ["فرع تاجوراء", "0942291111", "0942271111"],
+      ["فرع قصر بن غشير", "0943971010", "0943961010"], ["فرع ورشفانة", "0918273535", "0948090101"],
+      ["فرع الرحبة - بنغازي", "0923410808", "0923450808"], ["فرع طريق المطار - بنغازي", "0920433001", "0920433002"],
+      ["فرع شارع فينيسيا - بنغازي", "0922012888", "0922012999"], ["فرع أجدابيا", "0920207373", "0910207373"]
+    ];
+
+    const ITEMS = [
+      [1,"برجر دجاج مشوي",10,"برجر وسندويتشات"], [2,"برجر دجاج مشوي بالشي",13,"برجر وسندويتشات"],
+      [3,"برجر كلاسيك",15,"برجر وسندويتشات"], [4,"برجر كلاسيك بالشي",17,"برجر وسندويتشات"],
+      [5,"تشكن زنگر",16,"برجر وسندويتشات"], [6,"برجر كلاسيك دبل",20,"برجر وسندويتشات"],
+      [7,"برجر كلاسيك دبل بالشي",22,"برجر وسندويتشات"], [8,"سندوتش دجاج مشوي",21,"برجر وسندويتشات"],
+      [9,"سكالوب مشوي",20,"برجر وسندويتشات"], [10,"سكالوب مشوي دبل",26,"برجر وسندويتشات"],
+      [11,"سكالوب مقلي",20,"برجر وسندويتشات"], [12,"سندوتش شنابو لحم",22,"برجر وسندويتشات"],
+      [13,"سندوتش شنابو لحم دبل",28,"برجر وسندويتشات"], [14,"سندوتش شنابو فطيرة",20,"برجر وسندويتشات"],
+      [15,"سندوتش شنابو دجاج دبل",25,"برجر وسندويتشات"], [16,"سندوتش لافينو",21,"برجر وسندويتشات"],
+      [17,"لوبيستر",21,"برجر وسندويتشات"], [18,"لوبيستر دبل",26,"برجر وسندويتشات"],
+      [19,"ناشوس مقلي",22,"ناشوس"], [20,"ناشوس لافينو",23,"ناشوس"],
+      [21,"ناشوس فاهيتا",21,"ناشوس"], [22,"ناشوس طباة",25,"ناشوس"],
+      [23,"وجبة كنتاكي 3 قطع",40,"كنتاكي واستريس"], [24,"وجبة كنتاكي 6 قطع",70,"كنتاكي واستريس"],
+      [25,"وجبة كنتاكي 10 قطع",105,"كنتاكي واستريس"], [26,"وجبة كنتاكي 20 قطعة",195,"كنتاكي واستريس"],
+      [27,"إضافة قطعة كنتاكي",9,"كنتاكي واستريس"], [28,"وجبة استريس 3 قطع",32,"كنتاكي واستريس"],
+      [29,"وجبة استريس 6 قطع",60,"كنتاكي واستريس"], [30,"وجبة استريس 10 قطع",90,"كنتاكي واستريس"],
+      [31,"إضافة قطعة استريس",6,"كنتاكي واستريس"], [32,"وجبة سكالوب شريحة واحدة",19,"سكالوب وشرائح"],
+      [33,"وجبة سكالوب شريحتين",25,"سكالوب وشرائح"], [34,"وجبة سكالوب 3 شرائح",30,"سكالوب وشرائح"],
+      [35,"إضافة شريحة دجاج",5,"سكالوب وشرائح"], [36,"إضافة شريحة لحم",8,"سكالوب وشرائح"],
+      [37,"وجبة مشكل 2 أسياخ",33,"مشويات ودجاج"], [38,"وجبة مشكل 3 أسياخ",45,"مشويات ودجاج"],
+      [39,"وجبة مشكل 4 أسياخ",60,"مشويات ودجاج"], [40,"وجبة مشكل 5 أسياخ",70,"مشويات ودجاج"],
+      [41,"وجبة نصف دجاجة",32,"مشويات ودجاج"], [42,"وجبة دجاجة كاملة",60,"مشويات ودجاج"],
+      [43,"وجبة نصف معمر",32,"مشويات ودجاج"], [44,"دجاجة كاملة معمر",58,"مشويات ودجاج"],
+      [45,"وجبة جناوح 2 أسياخ",30,"مشويات ودجاج"], [46,"وجبة جناوح 4 أسياخ",50,"مشويات ودجاج"],
+      [47,"وجبة 3 أسياخ شيش لحم",85,"مشويات ودجاج"], [48,"وجبة 3 أسياخ كباب دجاج",35,"مشويات ودجاج"],
+      [49,"كباب لحم فطيرة",13,"مشويات ودجاج"], [50,"كباب لحم فطيرة دبل",19,"مشويات ودجاج"],
+      [51,"كباب دجاج فطيرة",10,"مشويات ودجاج"], [52,"كباب دجاج فطيرة دبل",17,"مشويات ودجاج"],
+      [53,"شيش طاووق فطيرة",14,"مشويات ودجاج"], [54,"شيش طاووق دبل",21,"مشويات ودجاج"],
+      [55,"شيش لحم فطيرة",22,"مشويات ودجاج"], [56,"كباب لحم تنور",19,"مشويات ودجاج"],
+      [57,"كباب دجاج تنور",17,"مشويات ودجاج"], [58,"شيش لحم تنور",24,"مشويات ودجاج"],
+      [59,"شيش طاووق تنور",17,"مشويات ودجاج"], [60,"شاورما دجاج",12,"شاورما وعربي وسفرة"],
+      [61,"شاورما دجاج دبل",18,"شاورما وعربي وسفرة"], [62,"شاورما لحم فطيرة",18,"شاورما وعربي وسفرة"],
+      [63,"شاورما لحم دبل",25,"شاورما وعربي وسفرة"], [64,"شاورما دجاج تنور",16,"شاورما وعربي وسفرة"],
+      [65,"شاورما لحم تنور",20,"شاورما وعربي وسفرة"], [66,"وجبة شاورما دجاج",38,"شاورما وعربي وسفرة"],
+      [67,"وجبة شاورما لحم",40,"شاورما وعربي وسفرة"], [68,"وجبة شاورما عربي صغير",38,"شاورما وعربي وسفرة"],
+      [69,"وجبة عربي متوسط دجاج",60,"شاورما وعربي وسفرة"], [70,"وجبة عربي كبير دجاج",75,"شاورما وعربي وسفرة"],
+      [71,"وجبة عربي لحم صغير",45,"شاورما وعربي وسفرة"], [72,"وجبة عربي متوسط لحم",80,"شاورما وعربي وسفرة"],
+      [73,"وجبة عربي كبير لحم",95,"شاورما وعربي وسفرة"], [74,"وجبة نص كيلو 7 أسياخ",90,"شاورما وعربي وسفرة"],
+      [75,"سفرة وجبة نص كيلو XL",145,"شاورما وعربي وسفرة"], [76,"سفرة وجبة كيلو مشكل",215,"شاورما وعربي وسفرة"],
+      [77,"سفرة وجبة كيلو مشكل XL",250,"شاورما وعربي وسفرة"], [78,"سفرة اللمة 32 سيخ",570,"شاورما وعربي وسفرة"],
+      [79,"صحن أرز",8,"الإضافات"], [80,"صحن بطاطا",10,"الإضافات"],
+      [81,"مشروب غازي",4,"الإضافات"], [82,"كومبو",6,"الإضافات"]
+    ];
+
+    const PRIZES = [
+      ["خصم 10%",10,"#ff8800"], ["مشروب مجاني",0,"#141414"], ["خصم 5%",5,"#e02424"],
+      ["بطاطا مجانية",0,"#ffb300"], ["خصم 15%",15,"#f55b00"], ["خصم 8%",8,"#333333"]
+    ];
+
+    let curCat = "الكل", curType = "توصيل", cart = {}, won = null, deg = 0, spun = false;
+
+    function unlockApp() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === DEMO_PIN) {
+        document.getElementById("lockScreen").style.display = "none";
+      } else {
+        document.getElementById("pinErr").textContent = "رمز الدخول غير صحيح أو انتهت فترة التجربة.";
+      }
+    }
+
+    function initApp() {
+      document.getElementById("branchSel").innerHTML = BRANCHES.map((b, i) => `<option value="${i}">${b[0]}</option>`).join("");
+      showBranchPhone(); drawCats(); drawItems(); drawWheel(); updateBar();
+    }
+
+    function showBranchPhone() {
+      const b = BRANCHES[Number(document.getElementById("branchSel").value) || 0];
+      const nums = b[2] ? `${b[1]} / ${b[2]}` : b[1];
+      document.getElementById("phoneNote").innerHTML = `📞 أرقام <strong>${b[0]}</strong>: ${nums} — 🛵 التوصيل أيضاً عبر <strong>بريستو</strong>`;
+    }
+
+    function setType(t) {
+      curType = t;
+      document.getElementById("tDel").classList.toggle("active", t === "توصيل");
+      document.getElementById("tPick").classList.toggle("active", t === "شراء فوري");
+    }
+
+    function drawCats() {
+      const cats = ["الكل", ...new Set(ITEMS.map(x => x[3]))];
+      document.getElementById("catsBox").innerHTML = cats.map(c => `<button type="button" class="cat-btn ${c === curCat ? 'active' : ''}" onclick="pickCat('${c}')">${c}</button>`).join("");
+    }
+
+    function pickCat(c) { curCat = c; document.getElementById("secTitle").textContent = c === "الكل" ? "قائمة الطعام" : c; drawCats(); drawItems(); }
+
+    function drawItems() {
+      const list = curCat === "الكل" ? ITEMS : ITEMS.filter(x => x[3] === curCat);
+      document.getElementById("gridBox").innerHTML = list.map(([id, name, price, cat]) => {
+        const q = cart[id] || 0;
+        return `<div class="item"><div><span class="cat-tag">${cat}</span><div class="item-name">${name}</div></div><div class="item-foot"><span class="price">${price} د.ل</span><div class="controls">${q > 0 ? `<button type="button" class="btn-q minus" onclick="chg(${id},-1)">-</button>` : ""}<strong>${q > 0 ? q : ""}</strong><button type="button" class="btn-q" onclick="chg(${id},1)">+</button></div></div></div>`;
+      }).join("");
+    }
+
+    function chg(id, d) { const next = (cart[id] || 0) + d; if (next <= 0) delete cart[id]; else cart[id] = next; drawItems(); updateBar(); }
+
+    function calc() {
+      let count = 0, sub = 0, lines = [];
+      for (const [id, q] of Object.entries(cart)) {
+        const f = ITEMS.find(x => x[0] === Number(id));
+        if (f) { count += q; const sum = f[2] * q; sub += sum; lines.push({ name: f[1], q, sum }); }
+      }
+      const disc = won && won[1] > 0 ? Math.round((sub * won[1]) / 100) : 0;
+      return { count, sub, disc, total: Math.max(0, sub - disc), lines };
+    }
+
+    function updateBar() { const { count, total } = calc(); document.getElementById("cnt").textContent = count; document.getElementById("tot").textContent = total; }
+    function openPopup(id) { document.getElementById(id).classList.add("show"); }
+    function closePopup(id) { document.getElementById(id).classList.remove("show"); }
+
+    function openCart() {
+      const { total, lines } = calc();
+      const b = BRANCHES[Number(document.getElementById("branchSel").value) || 0];
+      const body = document.getElementById("cartBody");
+      if (!lines.length) { body.innerHTML = `<p style="text-align:center; padding:16px;">السلة فارغة، اختر أصنافاً أولاً.</p>`; }
+      else {
+        body.innerHTML = `<p style="margin-bottom:6px;"><strong>الفرع:</strong> ${b[0]} (${curType})</p>${lines.map(l => `<div style="display:flex;justify-content:space-between;margin:4px 0;"><span>${l.q} × ${l.name}</span><strong>${l.sum} د.ل</strong></div>`).join("")}${won ? `<div style="color:#16a34a;font-weight:800;margin-top:6px;">🎁 مكافأة العجلة: ${won[0]}</div>` : ""}<div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;border-top:1px solid #eee;padding-top:8px;margin-top:8px;"><span>الإجمالي</span><span style="color:#e02424;">${total} د.ل</span></div><div style="margin-top:10px;"><label>الاسم</label><input id="cName" placeholder="اسمك"></div><div style="margin-top:8px;"><label>العنوان أو ملاحظات</label><input id="cAddr" placeholder="عنوان التوصيل أو وقت الاستلام"></div><button type="button" class="wa-send" onclick="sendWA()">إرسال عبر واتساب</button>`;
+      }
+      openPopup("cartPopup");
+    }
+
+    function sendWA() {
+      const { total, lines } = calc();
+      if (!lines.length) return;
+      const b = BRANCHES[Number(document.getElementById("branchSel").value) || 0];
+      const phone = "218" + b[1].replace(/^0/, "");
+      const name = document.getElementById("cName").value.trim() || "زبون";
+      const addr = document.getElementById("cAddr").value.trim() || "غير محدد";
+      const txt = `مرحباً شنابو 🍔\nالفرع: ${b[0]}\nالنوع: ${curType}\nالاسم: ${name}\nالعنوان/ملاحظات: ${addr}\n\nالطلب:\n${lines.map(l => `• ${l.q} × ${l.name} (${l.sum} د.ل)`).join("\n")}${won ? `\n🎁 العرض: ${won[0]}` : ""}\n\nالإجمالي: ${total} د.ل`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, "_blank");
+    }
+
+    function drawWheel() {
+      const cv = document.getElementById("wheel"), ctx = cv.getContext("2d"), step = (2 * Math.PI) / PRIZES.length;
+      PRIZES.forEach((p, i) => {
+        const a = i * step; ctx.beginPath(); ctx.fillStyle = p[2]; ctx.moveTo(120, 120); ctx.arc(120, 120, 116, a, a + step); ctx.fill();
+        ctx.save(); ctx.translate(120, 120); ctx.rotate(a + step / 2); ctx.fillStyle = "#fff"; ctx.font = "bold 11px Cairo, sans-serif"; ctx.textAlign = "right"; ctx.fillText(p[0], 105, 4); ctx.restore();
+      });
+    }
+
+    function spin() {
+      if (spun) return; spun = true; document.getElementById("spinBtn").disabled = true;
+      const idx = Math.floor(Math.random() * PRIZES.length), slice = 360 / PRIZES.length;
+      const target = 270 - (idx * slice + slice / 2);
+      deg += 1440 + ((target - (deg % 360) + 360) % 360);
+      document.getElementById("wheel").style.transform = `rotate(${deg}deg)`;
+      setTimeout(() => {
+        won = PRIZES[idx];
+        document.getElementById("prizeMsg").textContent = `مبروك! ربحت: ${won[0]}`;
+        const bar = document.getElementById("prizeBar"); bar.style.display = "block"; bar.textContent = `🎁 المكافأة المفعّلة: ${won[0]}`;
+        updateBar();
+      }, 3900);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
